@@ -1,0 +1,187 @@
+EAZYTAXES FINAL CONTENT STRUCTURE
+==================================
+
+GLOBAL NAVBAR
+-------------
+- Home (Link: index.html)
+- Services (Link: services.html or dropdown)
+- About Us (Link: about.html)
+- Careers (Link: careers.html)
+- Contact (Link: contact.html)
+- Primary Button: "Start Here" (Link: /start)
+
+1. PAGE: HOME (eazytaxes.com)
+-----------------------------
+- HERO SECTION
+    - Heading (H1): Clarity. Control. Accountability.
+    - Primary CTA: "Start Here" -> /start
+- INTRO BLOCK
+    - Content: Eazytaxes Inc. is a US-based professional services firm offering tax, compliance, assurance, and advisory services to businesses and individuals.
+- SERVICE LINES GRID (Label: Choose the area you need support with.)
+    - Tile 1: Tax & Compliance (US tax filings and compliance matters for individuals and businesses.) -> /tax-compliance
+    - Tile 2: Tax Resolution (IRS and state notices, audits, and enforcement-related matters.) -> https://resolution.eazytaxes.com
+    - Tile 3: Assurance & SOC 2 (SOC 2 engagements and related assurance requirements.) -> https://soc.eazytaxes.com
+    - Tile 4: CFO & Advisory (Financial oversight and advisory support.) -> https://cfo.eazytaxes.com
+    - Tile 5: Valuations (409A) (Equity and compliance-related valuations.) -> https://valuations.eazytaxes.com
+    - Tile 6: US Formation & Banking (US entity formation, EIN, and banking assistance.) -> https://formation.eazytaxes.com
+- CREDENTIALS STRIP
+    - Content: US-based professional services firm · Cross-border and domestic matters · Project-based and ongoing engagements
+- WHO WE WORK WITH
+    - Founders and owner-led businesses
+    - Growing companies with US operations
+    - Cross-border individuals and families
+    - Teams requiring ongoing compliance or advisory support
+- ENGAGEMENT TYPES
+    - One-time engagements
+    - Ongoing advisory relationships
+    - Project-based and recurring work
+- SCOPE LINE
+    - Content: US regulatory and advisory work for domestic and international clients.
+- FINAL CTA
+    - Text: Ready to proceed?
+    - Button: "Start Here" -> /start
+- FOOTER CONFIDENCE LINE
+    - Content: All services are provided by Eazytaxes Inc., a US-based tax, assurance, and advisory firm.
+
+2. PAGE: START HERE (/start)
+----------------------------
+- HEADER
+    - Title: Start Here
+    - Subheading: Choose the area you need support with.
+- MAIN GRID (Same as Home Service Grid)
+    - 6 Tiles linking to respective services.
+- FALLBACK SECTION
+    - Heading: Not sure which service applies?
+    - Subtext: If your situation does not clearly fit one category, you can reach out and we’ll guide you internally.
+    - Button: "Contact Us" -> /contact
+
+3. PAGE: TAX & COMPLIANCE (/tax-compliance)
+------------------------------------------
+- HERO SECTION
+    - Heading: US Tax & Compliance
+    - Subheading: Buy, onboard, and get started immediately for US tax filings and compliance matters.
+    - Button A: "Get Started" -> /checkout?service=tax-compliance
+    - Button B: "Book a Call" -> [CALENDLY_TAX_LINK]
+    - Link: "Not sure which service applies? Start Here" -> /start
+- PRICING SECTION (3 Cards)
+    - Card A: Individual Filing (From $___) -> /checkout?service=tax-compliance&variant=individual
+    - Card B: Business Filing (From $___) -> /checkout?service=tax-compliance&variant=business
+    - Card C (Featured): Cross-border / International (From $___) -> /checkout?service=tax-compliance&variant=crossborder
+- WHAT YOU GET (6 Tiles)
+    - 1. Prepared and filed returns
+    - 2. Compliance requirement confirmation
+    - 3. Secure onboarding and checklist
+    - 4. Request list for missing items
+    - 5. Final deliverables shared securely
+    - 6. Post-delivery support support
+- CHOOSE YOUR SITUATION (6 Path Cards)
+    - 1. Behind on filings (catch-up) -> /checkout?case=catchup
+    - 2. Foreign income or overseas assets -> /checkout?case=foreign
+    - 3. Multiple states involved -> /checkout?case=multistate
+    - 4. Self-employed / contractor income -> /checkout?case=selfemployed
+    - 5. New entity filing -> /checkout?case=newentity
+    - 6. Not sure -> /start
+- SCOPE SECTION
+    - Bullets: Federal/State filings, Individual/Business compliance, Cross-border obligations, Catch-up filings.
+- PROOF / TRUST SECTION
+    - Content: US-based firm, Tax/Assurance/Advisory focus, Multi-year experience, Structured onboarding.
+- HOW IT WORKS (3 Steps)
+    - 1. Purchase and create account
+    - 2. Complete onboarding/upload docs
+    - 3. We review and proceed with filing
+- FAQ
+    - Post-payment process, Unsure of options, State filings, Prior-year filings, Cross-border compliance.
+- FINAL CTA
+    - "Get Started" -> /checkout?service=tax-compliance
+
+4. PAGE: TAX RESOLUTION (/tax-resolution)
+----------------------------------------
+- HERO SECTION
+    - Heading: Resolve Your IRS Tax Problems
+    - Subheading: Expert representation for audits, notices, back taxes, and enforcement actions.
+    - Primary CTA: "Get Help Now" -> #pricing
+    - Secondary CTA: "Free Consultation" -> [CALENDLY_RESOLUTION_LINK]
+- URGENT ALERT BAR
+    - Content: Received an IRS Notice? Time Matters. Don't wait until it's too late.
+- TRUST BAR stats (Resolved Debt, Cases Handled, Success Rate)
+- PRICING / SERVICE CARDS
+    - 1. Notice Response (From $1,500)
+    - 2. Audit Representation (From $3,500)
+    - 3. Back Tax Resolution (Custom)
+- WHAT WE SOLVE (6 Tiles: Notices, Audits, Unpaid Taxes, Levies, Payment Plans, Penalty Abatement)
+- PROCESS (Steps: Consultation, Strategy, Power of Attorney, Resolution)
+- FAQ (Ignore notice?, Stop levy?, OIC details?, Timeline?, Direct IRS contact?, Unfiled years?)
+- FINAL CTA: "Don't Face the IRS Alone. Get Help Now."
+
+5. PAGE: ASSURANCE SERVICES (/assurance)
+--------------------------------------
+- HERO SECTION
+    - Heading: Financial Statement Assurance You Can Trust
+    - Subheading: Independent audits, reviews, and compilations for credibility.
+    - Primary CTA: "Get Started" -> #pricing
+    - Secondary CTA: "Schedule Consultation" -> [CALENDLY_ASSURANCE_LINK]
+- TRUST BAR stats (Audits Completed, Exp, Opinions Issued)
+- PRICING CARDS
+    - 1. Compilation (From $3,500)
+    - 2. Review (From $8,500)
+    - 3. Audit (From $15,000)
+- WHAT TO EXPECT (Scoping, Fieldwork, Communication, Drafts, Deliverables, Insights)
+- PROCESS (Steps: Planning, Information Request, Fieldwork, Delivery)
+- COMPARISON TABLE (Assurance Level, Testing, Control Review, Confirmations, Timeline, Price)
+- INDUSTRY USE CASES (Who needs it: bank loans, investors, SaaS, PE firms, etc.)
+- FAQ (Which service?, Timeline?, Statements included?, Nonprofits?, Internal controls?, Technical issues?)
+- FINAL CTA: "Ready to Begin Your Assurance Engagement?"
+
+6. PAGE: CFO & ADVISORY (/cfo-advisory)
+--------------------------------------
+- HERO SECTION
+    - Heading: Fractional CFO Services for Growing Businesses
+    - Subheading: Strategic leadership without the full-time cost.
+    - Primary CTA: "Get Started" -> #pricing
+    - Secondary CTA: "Book Discovery Call" -> [CALENDLY_CFO_LINK]
+- TRUST BAR stats (Companies Advised, Capital Raised, Exp)
+- PRICING CARDS
+    - 1. Advisory (From $3,500/mo)
+    - 2. Strategic CFO (From $6,500/mo)
+    - 3. Full-Service CFO (Custom)
+- SERVICES TILES (FP&A, Fundraising, Strategy, Cash Management, Team Building, M&A)
+- WHO NEEDS A FRACTIONAL CFO? (Startups, Growth Cos, Fundraising stages, Revenue brackets)
+- PROCESS (Steps: Discovery, Scope, Onboarding, Partnership)
+- FAQ (CFO vs Bookkeeper?, Fractional vs Full-time?, Work with existing team?, Fundraising help?, Tools used?)
+- FINAL CTA: "Ready for Strategic Financial Leadership?"
+
+7. PAGE: VALUATIONS (409A) (/valuations-409a)
+------------------------------------------
+- HERO SECTION
+    - Heading: 409A Valuations for Startups
+    - Subheading: IRS-compliant equity valuations to issue stock options safely.
+    - Primary CTA: "Get Quote" -> #pricing
+    - Secondary CTA: "Schedule Consultation" -> [CALENDLY_VALUATIONS_LINK]
+- TRUST BAR stats (Completed Valuations, Turnaround, IRS Challenges)
+- PRICING CARDS
+    - 1. Seed Stage ($2,500)
+    - 2. Series A / Growth ($4,000)
+    - 3. Late Stage / Complex (Custom)
+- BENEFITS (IRS Compliance, Avoiding Penalties, Investor Expectations, Future Fundraising)
+- WHAT'S INCLUDED (Report, Safe Harbor, Cap Table Analysis, Market Data, Board Resolution, Support)
+- PROCESS (Steps: Kickoff, Analysis, Review, Final Delivery. Timeline: 7-10 days)
+- FAQ (When needed?, Validity?, Info required?, Expedite?, Methods?, Fundraising impact?)
+- FINAL CTA: "Get Your 409A Valuation"
+
+8. PAGE: US FORMATION & BANKING (/us-formation)
+--------------------------------------------
+- HERO SECTION
+    - Heading: Start Your US Business the Right Way
+    - Subheading: Entity formation, EIN, and US bank account setup.
+    - Primary CTA: "Get Started" -> #pricing
+    - Secondary CTA: "Schedule Consultation" -> [CALENDLY_FORMATION_LINK]
+- TRUST BAR stats (Entities Formed, Countries, Setup Time)
+- PRICING CARDS
+    - 1. LLC Formation ($1,500)
+    - 2. C-Corp Formation ($2,500)
+    - 3. Full Setup ($3,500)
+- BENEFITS TILES (Access Banking, Contracting, VC Ready, Liability, Credit, Global Expansion)
+- ENTITY COMPARISON TABLE (LLC vs C-Corp: Taxation, Equity, VC, Simplicity)
+- PROCESS (Steps: Selection/Payment, Document Prep, EIN/State Filings, Delivery/Banking)
+- FAQ (Non-US owners?, State choice?, Remote banking?, Visiting US?, Ongoing compliance?, Taxation?)
+- FINAL CTA: "Ready to Start Your US Business?"

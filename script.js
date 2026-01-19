@@ -95,6 +95,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
+    // Theme Toggle Logic
+    const initThemeToggle = () => {
+        const navRight = document.querySelector('.nav-right');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (!navRight || !navLinks) return;
+
+        const themeBtn = document.createElement('button');
+        themeBtn.className = 'theme-toggle';
+        themeBtn.id = 'themeToggle';
+        themeBtn.setAttribute('aria-label', 'Toggle theme');
+
+        const sunIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
+        const moonIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+
+        // Apply theme on load
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        if (currentTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeBtn.innerHTML = moonIcon;
+        } else {
+            themeBtn.innerHTML = sunIcon;
+        }
+
+        const toggleTheme = () => {
+            const isLight = document.body.classList.toggle('light-mode');
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+
+            const allToggles = document.querySelectorAll('.theme-toggle');
+            allToggles.forEach(btn => {
+                btn.innerHTML = isLight ? moonIcon : sunIcon;
+            });
+        };
+
+        themeBtn.addEventListener('click', toggleTheme);
+        navRight.insertBefore(themeBtn, menuToggle);
+
+        // Sidebar version
+        const sidebarThemeBtn = themeBtn.cloneNode(true);
+        sidebarThemeBtn.id = 'themeToggleSidebar';
+        sidebarThemeBtn.addEventListener('click', toggleTheme);
+        navLinks.appendChild(sidebarThemeBtn);
+    };
+
+    initThemeToggle();
+
     // Testimonials Carousel Logic
     const initTestimonialsCarousel = () => {
         const carousel = document.querySelector('.testimonials-carousel');
@@ -110,98 +156,41 @@ document.addEventListener('DOMContentLoaded', () => {
         let autoPlayInterval;
 
         const updateCarousel = (index) => {
-            // Update track position
             track.style.transform = `translateX(-${index * 100}%)`;
-
-            // Update active card
             cards.forEach((card, i) => {
-                if (i === index) {
-                    card.classList.add('active');
-                } else {
-                    card.classList.remove('active');
-                }
+                i === index ? card.classList.add('active') : card.classList.remove('active');
             });
-
-            // Update dots
             dots.forEach((dot, i) => {
-                if (i === index) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
+                i === index ? dot.classList.add('active') : dot.classList.remove('active');
             });
-
             currentIndex = index;
         };
 
-        const goToNext = () => {
-            const nextIndex = (currentIndex + 1) % cards.length;
-            updateCarousel(nextIndex);
-        };
+        const goToNext = () => updateCarousel((currentIndex + 1) % cards.length);
+        const goToPrev = () => updateCarousel((currentIndex - 1 + cards.length) % cards.length);
 
-        const goToPrev = () => {
-            const prevIndex = (currentIndex - 1 + cards.length) % cards.length;
-            updateCarousel(prevIndex);
-        };
-
-        // Button event listeners
-        if (nextBtn) nextBtn.addEventListener('click', () => {
-            goToNext();
-            resetAutoPlay();
-        });
-
-        if (prevBtn) prevBtn.addEventListener('click', () => {
-            goToPrev();
-            resetAutoPlay();
-        });
-
-        // Dot event listeners
+        if (nextBtn) nextBtn.addEventListener('click', () => { goToNext(); resetAutoPlay(); });
+        if (prevBtn) prevBtn.addEventListener('click', () => { goToPrev(); resetAutoPlay(); });
         dots.forEach((dot, index) => {
-            dot.addEventListener('click', () => {
-                updateCarousel(index);
-                resetAutoPlay();
-            });
+            dot.addEventListener('click', () => { updateCarousel(index); resetAutoPlay(); });
         });
 
-        // Auto-play functionality
-        const startAutoPlay = () => {
-            autoPlayInterval = setInterval(goToNext, 5000); // Change slide every 5 seconds
-        };
+        const startAutoPlay = () => autoPlayInterval = setInterval(goToNext, 5000);
+        const stopAutoPlay = () => { if (autoPlayInterval) clearInterval(autoPlayInterval); };
+        const resetAutoPlay = () => { stopAutoPlay(); startAutoPlay(); };
 
-        const stopAutoPlay = () => {
-            if (autoPlayInterval) {
-                clearInterval(autoPlayInterval);
-            }
-        };
-
-        const resetAutoPlay = () => {
-            stopAutoPlay();
-            startAutoPlay();
-        };
-
-        // Keyboard navigation
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') {
-                goToPrev();
-                resetAutoPlay();
-            } else if (e.key === 'ArrowRight') {
-                goToNext();
-                resetAutoPlay();
-            }
+            if (e.key === 'ArrowLeft') { goToPrev(); resetAutoPlay(); }
+            else if (e.key === 'ArrowRight') { goToNext(); resetAutoPlay(); }
         });
 
-        // Pause on hover
         carousel.addEventListener('mouseenter', stopAutoPlay);
         carousel.addEventListener('mouseleave', startAutoPlay);
 
-        // Start auto-play
         startAutoPlay();
-
-        // Initialize first card as active
         updateCarousel(0);
     };
 
-    // Initialize carousel
     initTestimonialsCarousel();
 });
 
